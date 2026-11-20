@@ -4,35 +4,33 @@ class ViewController: UIViewController, UITableViewDataSource {
     
     @IBOutlet weak var tableView: UITableView!
     
-    // Массив с нашими 20 машинами. Замените имена картинок на те, что вы загрузили в Assets!
+    // Массив с 20 автомобилями. Имена картинок строго соответствуют Assets.xcassets
     let favorites: [FavoriteItem] = [
-        FavoriteItem(title: "Land Rover Defender", subtitle: "Классический внедорожник", imageName: "car1", rating: 5),
-        FavoriteItem(title: "Benz Patent-Motorwagen", subtitle: "Первый автомобиль в мире", imageName: "car2", rating: 4),
-        FavoriteItem(title: "Ford GT40", subtitle: "Легенда Ле-Мана", imageName: "car3", rating: 5),
-        FavoriteItem(title: "Lotus 18", subtitle: "Формула-1 60-х", imageName: "car4", rating: 4),
-        FavoriteItem(title: "Lunar Roving Vehicle", subtitle: "Автомобиль для Луны", imageName: "car5", rating: 3),
-        FavoriteItem(title: "Ford Mustang Bullitt", subtitle: "Стиль 60-х", imageName: "car6", rating: 5),
-        FavoriteItem(title: "Renault Twizy", subtitle: "Компактный электрокар", imageName: "car7", rating: 2),
-        FavoriteItem(title: "Mini Cooper", subtitle: "Раллийный хэтчбек", imageName: "car8", rating: 4),
-        FavoriteItem(title: "Jeep Cherokee", subtitle: "Квадратный и брутальный", imageName: "car9", rating: 4),
-        FavoriteItem(title: "Toyota Prius", subtitle: "Первый массовый гибрид", imageName: "car10", rating: 3),
-        FavoriteItem(title: "Tesla Model S", subtitle: "Электромобиль будущего", imageName: "car11", rating: 5),
-        FavoriteItem(title: "Toyota Hilux", subtitle: "Неубиваемый пикап", imageName: "car12", rating: 5),
-        FavoriteItem(title: "Audi Quattro S1", subtitle: "Король ралли", imageName: "car13", rating: 5),
-        FavoriteItem(title: "Nissan Qashqai", subtitle: "Первый кроссовер", imageName: "car14", rating: 3),
-        FavoriteItem(title: "Bugatti Veyron", subtitle: "Гиперкар", imageName: "car15", rating: 5),
-        FavoriteItem(title: "VW Beetle", subtitle: "Жук", imageName: "car16", rating: 4),
-        FavoriteItem(title: "Thrust SSC", subtitle: "Сверхзвуковой рекордсмен", imageName: "car17", rating: 3),
-        FavoriteItem(title: "Little Tikes", subtitle: "Детская машинка", imageName: "car18", rating: 2),
-        FavoriteItem(title: "Toyota Prius (new)", subtitle: "Новое поколение", imageName: "car19", rating: 4),
-        FavoriteItem(title: "Audi R10 TDI", subtitle: "Дизельный победитель", imageName: "car20", rating: 5)
+        FavoriteItem(title: "Land Rover Defender", subtitle: "Классический британский внедорожник", imageName: "land_rover_defender", rating: 5),
+        FavoriteItem(title: "Benz Patent-Motorwagen", subtitle: "Первый автомобиль в мире (1886 год)", imageName: "1886_benz_patent_motorwagen", rating: 5),
+        FavoriteItem(title: "Ford GT40", subtitle: "Легендарный победитель гонок Ле-Мана", imageName: "ford_gt40", rating: 5),
+        FavoriteItem(title: "Cooper T43", subtitle: "Инновационный гоночный болид Formula 1", imageName: "cooper_t43", rating: 4),
+        FavoriteItem(title: "Lunar Roving Vehicle", subtitle: "Автомобиль для исследования поверхности Луны", imageName: "lunar_rover", rating: 5),
+        FavoriteItem(title: "Ford Mustang", subtitle: "Легендарный американский масл-кар", imageName: "ford_mustang", rating: 5),
+        FavoriteItem(title: "G-Wiz", subtitle: "Компактный городской электромобиль", imageName: "g_wiz", rating: 1),
+        FavoriteItem(title: "Austin Mini", subtitle: "Культовый британский компактный хэтчбек", imageName: "austin_mini", rating: 4),
+        FavoriteItem(title: "Jeep Cherokee", subtitle: "Классический брутальный американский SUV", imageName: "jeep_cherokee", rating: 4),
+        FavoriteItem(title: "Toyota Prius", subtitle: "Первый в мире массовый гибридный автомобиль", imageName: "toyota_prius", rating: 3),
+        FavoriteItem(title: "Tesla Model S", subtitle: "Инновационный электрический седан премиум-класса", imageName: "tesla_model_s", rating: 5),
+        FavoriteItem(title: "Toyota Hilux", subtitle: "Неубиваемый японский пикап для любых дорог", imageName: "toyota_hilux", rating: 5),
+        FavoriteItem(title: "Audi Quattro", subtitle: "Легендарный полноприводный раллийный автомобиль", imageName: "audi_quattro", rating: 5),
+        FavoriteItem(title: "Nissan Qashqai", subtitle: "Популярный компактный семейный кроссовер", imageName: "nissan_qashqai", rating: 3),
+        FavoriteItem(title: "Bugatti Veyron", subtitle: "Инженерный шедевр и рекордсмен скорости", imageName: "bugatti_veyron", rating: 5),
+        FavoriteItem(title: "VW Beetle", subtitle: "Легендарный «Жук» — самый массовый автомобиль", imageName: "vw_beetle", rating: 4),
+        FavoriteItem(title: "Thrust SSC", subtitle: "Сверхзвуковой автомобиль-рекордсмен суши", imageName: "thrust_ssc", rating: 4),
+        FavoriteItem(title: "Little Tikes Cozy Coupe", subtitle: "Самый продаваемый игрушечный автомобиль", imageName: "little_tykes_cozy", rating: 2),
+        FavoriteItem(title: "Google Street View Car", subtitle: "Специальный автомобиль для съёмки панорам карт", imageName: "google_streetview_cars", rating: 3),
+        FavoriteItem(title: "Audi R10 TDI", subtitle: "Революционный дизельный спортпрототип Ле-Мана", imageName: "audi_r10_tdi", rating: 5)
     ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.dataSource = self
-        // Если хотите, чтобы ячейки были без лишних линий:
-        // tableView.tableFooterView = UIView()
     }
     
     // MARK: - UITableViewDataSource
@@ -42,12 +40,10 @@ class ViewController: UIViewController, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        // Идентификатор "FavoriteCell" должен совпадать с тем, что вы введете в Storyboard!
         let cell = tableView.dequeueReusableCell(withIdentifier: "FavoriteCell", for: indexPath) as! FavoriteCell
-        
         let item = favorites[indexPath.row]
         cell.configure(with: item)
-        
         return cell
     }
 }
+
