@@ -4,7 +4,6 @@ class ViewController: UIViewController, UITableViewDataSource {
     
     @IBOutlet weak var tableView: UITableView!
     
-    // Массив с 20 автомобилями. Имена картинок строго соответствуют Assets.xcassets
     let favorites: [FavoriteItem] = [
         FavoriteItem(title: "Land Rover Defender", subtitle: "Классический британский внедорожник", imageName: "land_rover_defender", rating: 5),
         FavoriteItem(title: "Benz Patent-Motorwagen", subtitle: "Первый автомобиль в мире (1886 год)", imageName: "1886_benz_patent_motorwagen", rating: 5),
@@ -32,8 +31,6 @@ class ViewController: UIViewController, UITableViewDataSource {
         super.viewDidLoad()
         tableView.dataSource = self
     }
-    
-    // MARK: - UITableViewDataSource
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return favorites.count

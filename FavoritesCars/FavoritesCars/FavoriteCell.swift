@@ -6,7 +6,7 @@ class FavoriteCell: UITableViewCell {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
     
-    // Массив для 5 звездочек рейтинга (0–5)
+    // Массив для 5 звездочек рейтинга
     @IBOutlet var starImageViews: [UIImageView]!
     
     override func prepareForReuse() {
